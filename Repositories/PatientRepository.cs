@@ -36,6 +36,29 @@ public class PatientRepository
 
         return patients;
     }
+
+
+
+    public async Task<List<Patient>> Filter(string? fullname, bool? isActive)
+{
+    await using var connection = Database.Connection();
+    await connection.OpenAsync();
+
+    var query = """
+        select *
+        from patients
+        where (@Fullname is null or fullname ilike '%' || @Fullname || '%')
+        and (@IsActive is null or isactive = @IsActive)
+        order by id
+        """;
+
+    var patients = await connection.QueryAsync<Patient>(
+        query,
+        new { Fullname = fullname, IsActive = isActive }
+    );
+
+    return patients.ToList();
+}
     public async Task<Patient?> GetById(int id)
 {
     await using var connection = Database.Connection();

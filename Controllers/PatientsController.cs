@@ -23,6 +23,17 @@ public async Task<IActionResult> GetAll()
     return StatusCode(response.StatusCode, response);
 }
 
+[HttpGet("filter")]
+public async Task<IActionResult> Filter(
+    string? fullname,
+    bool? isActive)
+{
+    var response = await _service.Filter(fullname, isActive);
+
+    return StatusCode(response.StatusCode, response);
+}
+
+
 [HttpGet("{id}")]
 public async Task<IActionResult> GetById(int id)
 {

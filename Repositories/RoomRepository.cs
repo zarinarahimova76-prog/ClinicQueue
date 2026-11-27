@@ -19,6 +19,8 @@ public class RoomRepository
         return result.ToList();
     }
 
+    
+
     public async Task<int> Add(Room room)
     {
         await using var connection = Database.Connection();

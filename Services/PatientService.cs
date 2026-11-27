@@ -24,6 +24,18 @@ public class PatientService
             Data = patients
         };
     }
+
+    public async Task<ApiResponse<List<Patient>>> Filter(string? fullname, bool? isActive)
+{
+    var patients = await _repository.Filter(fullname, isActive);
+
+    return new ApiResponse<List<Patient>>
+    {
+        StatusCode = 200,
+        Message = "Patients filtered successfully",
+        Data = patients
+    };
+}
     public async Task<ApiResponse<Patient>> GetById(int id)
 {
     var patient = await _repository.GetById(id);
